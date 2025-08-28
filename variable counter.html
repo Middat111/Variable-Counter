@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <style>
+    body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #e0f7fa;
+    font-family: 'Arial', sans-serif;
+}
+
+.counter-container {
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+#counter {
+    font-size: 48px;
+    color: #333;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    margin: 0 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#decrement {
+    background-color: red;
+    color: white;
+}
+
+#reset {
+    background-color: blue;
+    color: white;
+}
+
+#increment {
+    background-color: green;
+    color: white;
+}
+</style>
+</head>
+<body>
+    <div class="counter-container">
+        <h1 id="counter">0</h1>
+        <div class="buttons">
+            <button id="decrement">- Decrement</button>
+            <button id="reset">Reset</button>
+            <button id="increment">+ Increment</button>
+        </div>
+    </div>
+   <script>
+    let count = 0;
+
+const counterDisplay = document.getElementById('counter');
+const decrementButton = document.getElementById('decrement');
+const incrementButton = document.getElementById('increment');
+const resetButton = document.getElementById('reset');
+
+decrementButton.addEventListener('click', () => {
+    count--;
+    updateDisplay();
+});
+
+incrementButton.addEventListener('click', () => {
+    count++;
+    updateDisplay();
+});
+
+resetButton.addEventListener('click', () => {
+    count = 0;
+    updateDisplay();
+});
+
+function updateDisplay() {
+    counterDisplay.textContent = count;
+}
+
+   </script>       
+</body>
+</html>
